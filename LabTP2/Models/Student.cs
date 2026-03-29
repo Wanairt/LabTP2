@@ -23,7 +23,7 @@ namespace LabTP2.Models
         [DataType(DataType.Date)]
         public string BirthDate { get; set; }
 
-
+        
         [DisplayName("Средний балл")]
         public double GPA { get; set; }
 

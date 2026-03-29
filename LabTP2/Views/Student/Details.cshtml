@@ -6,6 +6,13 @@
 
 <h2>Просмотр студента</h2>
 
+@if (ViewBag.TotalCount > 0)
+{
+    <div class="alert alert-info">
+        <strong>Экземпляр @ViewBag.CurrentIndex из @ViewBag.TotalCount</strong>
+    </div>
+}
+
 <div>
     <dl class="row">
         <dt class="col-sm-2">@Html.LabelFor(model => model.Id)</dt>

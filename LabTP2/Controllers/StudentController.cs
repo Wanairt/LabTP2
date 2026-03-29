@@ -22,6 +22,11 @@ namespace UniversityDB.Controllers
             {
                 return NotFound();
             }
+
+            int currentIndex = students.FindIndex(s => s.Id == id);
+            ViewBag.CurrentIndex = currentIndex + 1;
+            ViewBag.TotalCount = students.Count;
+
             return View(student);
         }
 

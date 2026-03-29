@@ -1,0 +1,37 @@
+﻿@model LabTP2.Models.Student
+
+@{
+    ViewData["Title"] = "Просмотр студента";
+}
+
+<h2>Просмотр студента</h2>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">@Html.LabelFor(model => model.Id)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Id)</dd>
+
+        <dt class="col-sm-2">@Html.LabelFor(model => model.FirstName)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.FirstName)</dd>
+
+        <dt class="col-sm-2">@Html.LabelFor(model => model.LastName)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.LastName)</dd>
+
+        <dt class="col-sm-2">@Html.LabelFor(model => model.BirthDate)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.BirthDate)</dd>
+
+        <dt class="col-sm-2">@Html.LabelFor(model => model.GPA)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.GPA)</dd>
+
+        <dt class="col-sm-2">@Html.LabelFor(model => model.Address)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Address)</dd>
+
+        <dt class="col-sm-2">@Html.LabelFor(model => model.Email)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Email)</dd>
+    </dl>
+</div>
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.Id">Редактировать</a> |
+    <a asp-action="Index">Назад к списку</a>
+</p>

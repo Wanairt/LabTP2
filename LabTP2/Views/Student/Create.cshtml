@@ -1,0 +1,32 @@
+﻿@model LabTP2.Models.Student
+
+@{
+    ViewData["Title"] = "Добавление студента";
+}
+
+<h2>Добавление студента</h2>
+
+<form asp-action="Create">
+    <div class="form-horizontal">
+        <hr />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        @Html.LabelForModel("Информация о студенте", new { @class = "control-label" })
+        
+        @Html.EditorForModel()
+
+        <div class="form-group">
+            <input type="submit" value="Создать" class="btn btn-primary" />
+        </div>
+    </div>
+</form>
+
+<div>
+    <a asp-action="Index">Назад к списку</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

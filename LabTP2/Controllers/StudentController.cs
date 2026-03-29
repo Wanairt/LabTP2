@@ -27,6 +27,8 @@ namespace UniversityDB.Controllers
             ViewBag.CurrentIndex = currentIndex + 1;
             ViewBag.TotalCount = students.Count;
 
+            ViewData["UseExternalMethod"] = false;
+
             return View(student);
         }
 

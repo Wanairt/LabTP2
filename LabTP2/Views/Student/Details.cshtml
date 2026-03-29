@@ -1,7 +1,20 @@
-﻿@model LabTP2.Models.Student
+﻿@using LabTP2.Helpers
+
+@model LabTP2.Models.Student
 
 @{
     ViewData["Title"] = "Просмотр студента";
+    
+    string InternalStudentCard(string firstName, string lastName, double gpa)
+    {
+        return $@"
+            <div class='student-card-internal' style='border: 2px solid green; padding: 10px; margin: 10px 0; border-radius: 8px; background-color: #e8ffe8;'>
+                <h4>ВНУТРЕННИЙ МЕТОД</h4>
+                <p><strong>Студент:</strong> {firstName} {lastName}</p>
+                <p><strong>Средний балл:</strong> {gpa}</p>
+            </div>
+        ";
+    }
 }
 
 <h2>Просмотр студента</h2>
@@ -12,6 +25,21 @@
         <strong>Экземпляр @ViewBag.CurrentIndex из @ViewBag.TotalCount</strong>
     </div>
 }
+
+@{
+    bool useExternalMethod = ViewData["UseExternalMethod"] != null && (bool)ViewData["UseExternalMethod"];
+}
+
+@if (useExternalMethod)
+{
+    @Html.FormatStudentCard(Model.FirstName, Model.LastName, Model.GPA)
+}
+else
+{
+    @Html.Raw(InternalStudentCard(Model.FirstName, Model.LastName, Model.GPA))
+}
+
+<hr />
 
 <div>
     <dl class="row">
@@ -42,3 +70,9 @@
     <a asp-action="Edit" asp-route-id="@Model.Id">Редактировать</a> |
     <a asp-action="Index">Назад к списку</a>
 </p>
+
+<style>
+    .student-card-internal, .student-card-external {
+        margin-bottom: 20px;
+    }
+</style>
